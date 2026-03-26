@@ -14,20 +14,26 @@ model User {
   email     String   @unique
   password  String
   role      UserRole
-  createdAt DateTime @default(now())
+  createdAt DateTime @default(now()) @map("created_at")
 
-  player    Player?
-  arenas    Arena[] 
+  player Player?
+  arenas Arena[]
 
   @@map("users")
 }
 
 model Player {
   id        Int      @id @default(autoincrement())
-  userId    Int      @unique
-  createdAt DateTime @default(now())
+  userId    Int      @unique @map("user_id")
+  createdAt DateTime @default(now()) @map("created_at")
 
-  user      User     @relation(fields: [userId], references: [id])
+  user User @relation(fields: [userId], references: [id])
+
+  registrations     TournamentRegistration[]
+  matchParticipants MatchParticipant[]
+
+  teamsAsPlayer1 Team[] @relation("TeamPlayer1")
+  teamsAsPlayer2 Team[] @relation("TeamPlayer2")
 
   @@map("players")
 }
@@ -35,13 +41,14 @@ model Player {
 model Arena {
   id        Int      @id @default(autoincrement())
   name      String
-  ownerId   Int
+  ownerId   Int      @map("owner_id")
   phone     String?
   cnpj      String?  @unique
-  createdAt DateTime @default(now())
+  createdAt DateTime @default(now()) @map("created_at")
 
-  owner     User     @relation(fields: [ownerId], references: [id])
-  address   Address?
+  owner       User      @relation(fields: [ownerId], references: [id])
+  address     Address?
+  tournaments Tournament[]
 
   @@map("arenas")
 }
@@ -54,16 +61,182 @@ model Address {
   neighborhood String
   city         String
   state        String
-  zipCode      String
+  zipCode      String @map("zip_code")
 
-  arenaId      Int     @unique
+  arenaId Int   @unique @map("arena_id")
 
-  arena        Arena   @relation(fields: [arenaId], references: [id])
+  arena Arena @relation(fields: [arenaId], references: [id])
 
   @@map("addresses")
+}
+
+model Tournament {
+  id          Int       @id @default(autoincrement())
+  name        String
+  description String?
+  startDate   DateTime  @map("start_date")
+  endDate     DateTime? @map("end_date")
+  createdAt   DateTime  @default(now()) @map("created_at")
+
+  arenaId Int   @map("arena_id")
+  arena   Arena @relation(fields: [arenaId], references: [id])
+
+  categories TournamentCategory[]
+
+  @@map("tournaments")
+}
+
+model Category {
+  id         Int        @id @default(autoincrement())
+  skillLevel SkillLevel @map("skill_level")
+  gender     Gender
+  ageGroup   AgeGroup   @map("age_group")
+  matchType  MatchType  @map("match_type")
+  name       String?
+
+  tournaments TournamentCategory[]
+
+  @@unique([skillLevel, gender, ageGroup, matchType])
+  @@map("categories")
+}
+
+model TournamentCategory {
+  id           Int @id @default(autoincrement())
+  tournamentId Int @map("tournament_id")
+  categoryId   Int @map("category_id")
+
+  tournament Tournament @relation(fields: [tournamentId], references: [id])
+  category   Category   @relation(fields: [categoryId], references: [id])
+
+  registrations TournamentRegistration[]
+  matches       Match[]
+
+  @@unique([tournamentId, categoryId])
+  @@map("tournament_categories")
+}
+
+model TournamentRegistration {
+  id                   Int      @id @default(autoincrement())
+  tournamentCategoryId Int      @map("tournament_category_id")
+  playerId             Int?     @map("player_id")
+  teamId               Int?     @map("team_id")
+  createdAt            DateTime @default(now()) @map("created_at")
+
+  tournamentCategory TournamentCategory @relation(fields: [tournamentCategoryId], references: [id])
+  player             Player?            @relation(fields: [playerId], references: [id])
+  team               Team?              @relation(fields: [teamId], references: [id])
+
+  @@unique([tournamentCategoryId, playerId])
+  @@unique([tournamentCategoryId, teamId])
+
+  @@map("tournament_registrations")
+}
+
+model Team {
+  id        Int      @id @default(autoincrement())
+  player1Id Int      @map("player1_id")
+  player2Id Int      @map("player2_id")
+  createdAt DateTime @default(now()) @map("created_at")
+
+  player1 Player @relation("TeamPlayer1", fields: [player1Id], references: [id])
+  player2 Player @relation("TeamPlayer2", fields: [player2Id], references: [id])
+
+  registrations     TournamentRegistration[]
+  matchParticipants MatchParticipant[]
+
+  @@unique([player1Id, player2Id])
+  @@map("teams")
+}
+
+model Match {
+  id Int @id @default(autoincrement())
+
+  tournamentCategoryId Int @map("tournament_category_id")
+
+  round    Int?
+  position Int?
+
+  status MatchStatus @default(SCHEDULED)
+
+  scheduledAt DateTime? @map("scheduled_at")
+
+  nextMatchId Int? @map("next_match_id")
+
+  createdAt DateTime @default(now()) @map("created_at")
+
+  tournamentCategory TournamentCategory @relation(fields: [tournamentCategoryId], references: [id])
+
+  participants MatchParticipant[]
+
+  nextMatch       Match?  @relation("MatchProgression", fields: [nextMatchId], references: [id])
+  previousMatches Match[] @relation("MatchProgression")
+
+  @@index([tournamentCategoryId])
+  @@map("matches")
+}
+
+model MatchParticipant {
+  id      Int @id @default(autoincrement())
+  matchId Int @map("match_id")
+
+  position Int
+
+  playerId Int? @map("player_id")
+  teamId   Int? @map("team_id")
+
+  score Int?
+  isWinner Boolean @default(false)
+
+  match Match @relation(fields: [matchId], references: [id])
+
+  player Player? @relation(fields: [playerId], references: [id])
+  team   Team?   @relation(fields: [teamId], references: [id])
+
+  @@unique([matchId, position])
+  @@unique([matchId, playerId])
+  @@unique([matchId, teamId])
+
+  @@index([matchId])
+  @@map("match_participants")
 }
 
 enum UserRole {
   PLAYER
   ARENA_ADMIN
+}
+
+enum SkillLevel {
+  PROFESSIONAL
+  A
+  B
+  C
+  D
+}
+
+enum Gender {
+  MALE
+  FEMALE
+  MIXED
+}
+
+enum AgeGroup {
+  U12
+  U14
+  U18
+  OPEN
+  OVER_40
+  OVER_50
+  OVER_60
+}
+
+enum MatchType {
+  SINGLES
+  DOUBLES
+}
+
+enum MatchStatus {
+  SCHEDULED
+  IN_PROGRESS
+  FINISHED
+  CANCELLED
 }

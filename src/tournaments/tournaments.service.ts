@@ -1,26 +1,29 @@
 import { Injectable } from '@nestjs/common';
+import { TournamentsRepository } from './tournaments.repository';
 import { CreateTournamentDto } from './dto/create-tournament.dto';
 import { UpdateTournamentDto } from './dto/update-tournament.dto';
 
 @Injectable()
 export class TournamentsService {
+	constructor(private readonly tournamentsRepository: TournamentsRepository) {}
+
 	create(createTournamentDto: CreateTournamentDto) {
-		return 'This action adds a new tournament';
+		return this.tournamentsRepository.create(createTournamentDto);
 	}
 
 	findAll() {
-		return `This action returns all tournaments`;
+		return this.tournamentsRepository.findAll();
 	}
 
 	findOne(id: number) {
-		return `This action returns a #${id} tournament`;
+		return this.tournamentsRepository.findOne(id);
 	}
 
 	update(id: number, updateTournamentDto: UpdateTournamentDto) {
-		return `This action updates a #${id} tournament`;
+		return this.tournamentsRepository.update(id, updateTournamentDto);
 	}
 
 	remove(id: number) {
-		return `This action removes a #${id} tournament`;
+		return this.tournamentsRepository.remove(id);
 	}
 }

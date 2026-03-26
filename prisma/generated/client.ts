@@ -59,3 +59,38 @@ export type Arena = Prisma.ArenaModel
  * 
  */
 export type Address = Prisma.AddressModel
+/**
+ * Model Tournament
+ * 
+ */
+export type Tournament = Prisma.TournamentModel
+/**
+ * Model Category
+ * 
+ */
+export type Category = Prisma.CategoryModel
+/**
+ * Model TournamentCategory
+ * 
+ */
+export type TournamentCategory = Prisma.TournamentCategoryModel
+/**
+ * Model TournamentRegistration
+ * 
+ */
+export type TournamentRegistration = Prisma.TournamentRegistrationModel
+/**
+ * Model Team
+ * 
+ */
+export type Team = Prisma.TeamModel
+/**
+ * Model Match
+ * 
+ */
+export type Match = Prisma.MatchModel
+/**
+ * Model MatchParticipant
+ * 
+ */
+export type MatchParticipant = Prisma.MatchParticipantModel

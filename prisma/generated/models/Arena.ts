@@ -230,6 +230,7 @@ export type ArenaWhereInput = {
   createdAt?: Prisma.DateTimeFilter<"Arena"> | Date | string
   owner?: Prisma.XOR<Prisma.UserScalarRelationFilter, Prisma.UserWhereInput>
   address?: Prisma.XOR<Prisma.AddressNullableScalarRelationFilter, Prisma.AddressWhereInput> | null
+  tournaments?: Prisma.TournamentListRelationFilter
 }
 
 export type ArenaOrderByWithRelationInput = {
@@ -241,6 +242,7 @@ export type ArenaOrderByWithRelationInput = {
   createdAt?: Prisma.SortOrder
   owner?: Prisma.UserOrderByWithRelationInput
   address?: Prisma.AddressOrderByWithRelationInput
+  tournaments?: Prisma.TournamentOrderByRelationAggregateInput
 }
 
 export type ArenaWhereUniqueInput = Prisma.AtLeast<{
@@ -255,6 +257,7 @@ export type ArenaWhereUniqueInput = Prisma.AtLeast<{
   createdAt?: Prisma.DateTimeFilter<"Arena"> | Date | string
   owner?: Prisma.XOR<Prisma.UserScalarRelationFilter, Prisma.UserWhereInput>
   address?: Prisma.XOR<Prisma.AddressNullableScalarRelationFilter, Prisma.AddressWhereInput> | null
+  tournaments?: Prisma.TournamentListRelationFilter
 }, "id" | "cnpj">
 
 export type ArenaOrderByWithAggregationInput = {
@@ -290,6 +293,7 @@ export type ArenaCreateInput = {
   createdAt?: Date | string
   owner: Prisma.UserCreateNestedOneWithoutArenasInput
   address?: Prisma.AddressCreateNestedOneWithoutArenaInput
+  tournaments?: Prisma.TournamentCreateNestedManyWithoutArenaInput
 }
 
 export type ArenaUncheckedCreateInput = {
@@ -300,6 +304,7 @@ export type ArenaUncheckedCreateInput = {
   cnpj?: string | null
   createdAt?: Date | string
   address?: Prisma.AddressUncheckedCreateNestedOneWithoutArenaInput
+  tournaments?: Prisma.TournamentUncheckedCreateNestedManyWithoutArenaInput
 }
 
 export type ArenaUpdateInput = {
@@ -309,6 +314,7 @@ export type ArenaUpdateInput = {
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   owner?: Prisma.UserUpdateOneRequiredWithoutArenasNestedInput
   address?: Prisma.AddressUpdateOneWithoutArenaNestedInput
+  tournaments?: Prisma.TournamentUpdateManyWithoutArenaNestedInput
 }
 
 export type ArenaUncheckedUpdateInput = {
@@ -319,6 +325,7 @@ export type ArenaUncheckedUpdateInput = {
   cnpj?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   address?: Prisma.AddressUncheckedUpdateOneWithoutArenaNestedInput
+  tournaments?: Prisma.TournamentUncheckedUpdateManyWithoutArenaNestedInput
 }
 
 export type ArenaCreateManyInput = {
@@ -458,12 +465,27 @@ export type ArenaUpdateOneRequiredWithoutAddressNestedInput = {
   update?: Prisma.XOR<Prisma.XOR<Prisma.ArenaUpdateToOneWithWhereWithoutAddressInput, Prisma.ArenaUpdateWithoutAddressInput>, Prisma.ArenaUncheckedUpdateWithoutAddressInput>
 }
 
+export type ArenaCreateNestedOneWithoutTournamentsInput = {
+  create?: Prisma.XOR<Prisma.ArenaCreateWithoutTournamentsInput, Prisma.ArenaUncheckedCreateWithoutTournamentsInput>
+  connectOrCreate?: Prisma.ArenaCreateOrConnectWithoutTournamentsInput
+  connect?: Prisma.ArenaWhereUniqueInput
+}
+
+export type ArenaUpdateOneRequiredWithoutTournamentsNestedInput = {
+  create?: Prisma.XOR<Prisma.ArenaCreateWithoutTournamentsInput, Prisma.ArenaUncheckedCreateWithoutTournamentsInput>
+  connectOrCreate?: Prisma.ArenaCreateOrConnectWithoutTournamentsInput
+  upsert?: Prisma.ArenaUpsertWithoutTournamentsInput
+  connect?: Prisma.ArenaWhereUniqueInput
+  update?: Prisma.XOR<Prisma.XOR<Prisma.ArenaUpdateToOneWithWhereWithoutTournamentsInput, Prisma.ArenaUpdateWithoutTournamentsInput>, Prisma.ArenaUncheckedUpdateWithoutTournamentsInput>
+}
+
 export type ArenaCreateWithoutOwnerInput = {
   name: string
   phone?: string | null
   cnpj?: string | null
   createdAt?: Date | string
   address?: Prisma.AddressCreateNestedOneWithoutArenaInput
+  tournaments?: Prisma.TournamentCreateNestedManyWithoutArenaInput
 }
 
 export type ArenaUncheckedCreateWithoutOwnerInput = {
@@ -473,6 +495,7 @@ export type ArenaUncheckedCreateWithoutOwnerInput = {
   cnpj?: string | null
   createdAt?: Date | string
   address?: Prisma.AddressUncheckedCreateNestedOneWithoutArenaInput
+  tournaments?: Prisma.TournamentUncheckedCreateNestedManyWithoutArenaInput
 }
 
 export type ArenaCreateOrConnectWithoutOwnerInput = {
@@ -519,6 +542,7 @@ export type ArenaCreateWithoutAddressInput = {
   cnpj?: string | null
   createdAt?: Date | string
   owner: Prisma.UserCreateNestedOneWithoutArenasInput
+  tournaments?: Prisma.TournamentCreateNestedManyWithoutArenaInput
 }
 
 export type ArenaUncheckedCreateWithoutAddressInput = {
@@ -528,6 +552,7 @@ export type ArenaUncheckedCreateWithoutAddressInput = {
   phone?: string | null
   cnpj?: string | null
   createdAt?: Date | string
+  tournaments?: Prisma.TournamentUncheckedCreateNestedManyWithoutArenaInput
 }
 
 export type ArenaCreateOrConnectWithoutAddressInput = {
@@ -552,6 +577,7 @@ export type ArenaUpdateWithoutAddressInput = {
   cnpj?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   owner?: Prisma.UserUpdateOneRequiredWithoutArenasNestedInput
+  tournaments?: Prisma.TournamentUpdateManyWithoutArenaNestedInput
 }
 
 export type ArenaUncheckedUpdateWithoutAddressInput = {
@@ -561,6 +587,61 @@ export type ArenaUncheckedUpdateWithoutAddressInput = {
   phone?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   cnpj?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  tournaments?: Prisma.TournamentUncheckedUpdateManyWithoutArenaNestedInput
+}
+
+export type ArenaCreateWithoutTournamentsInput = {
+  name: string
+  phone?: string | null
+  cnpj?: string | null
+  createdAt?: Date | string
+  owner: Prisma.UserCreateNestedOneWithoutArenasInput
+  address?: Prisma.AddressCreateNestedOneWithoutArenaInput
+}
+
+export type ArenaUncheckedCreateWithoutTournamentsInput = {
+  id?: number
+  name: string
+  ownerId: number
+  phone?: string | null
+  cnpj?: string | null
+  createdAt?: Date | string
+  address?: Prisma.AddressUncheckedCreateNestedOneWithoutArenaInput
+}
+
+export type ArenaCreateOrConnectWithoutTournamentsInput = {
+  where: Prisma.ArenaWhereUniqueInput
+  create: Prisma.XOR<Prisma.ArenaCreateWithoutTournamentsInput, Prisma.ArenaUncheckedCreateWithoutTournamentsInput>
+}
+
+export type ArenaUpsertWithoutTournamentsInput = {
+  update: Prisma.XOR<Prisma.ArenaUpdateWithoutTournamentsInput, Prisma.ArenaUncheckedUpdateWithoutTournamentsInput>
+  create: Prisma.XOR<Prisma.ArenaCreateWithoutTournamentsInput, Prisma.ArenaUncheckedCreateWithoutTournamentsInput>
+  where?: Prisma.ArenaWhereInput
+}
+
+export type ArenaUpdateToOneWithWhereWithoutTournamentsInput = {
+  where?: Prisma.ArenaWhereInput
+  data: Prisma.XOR<Prisma.ArenaUpdateWithoutTournamentsInput, Prisma.ArenaUncheckedUpdateWithoutTournamentsInput>
+}
+
+export type ArenaUpdateWithoutTournamentsInput = {
+  name?: Prisma.StringFieldUpdateOperationsInput | string
+  phone?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  cnpj?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  owner?: Prisma.UserUpdateOneRequiredWithoutArenasNestedInput
+  address?: Prisma.AddressUpdateOneWithoutArenaNestedInput
+}
+
+export type ArenaUncheckedUpdateWithoutTournamentsInput = {
+  id?: Prisma.IntFieldUpdateOperationsInput | number
+  name?: Prisma.StringFieldUpdateOperationsInput | string
+  ownerId?: Prisma.IntFieldUpdateOperationsInput | number
+  phone?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  cnpj?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  address?: Prisma.AddressUncheckedUpdateOneWithoutArenaNestedInput
 }
 
 export type ArenaCreateManyOwnerInput = {
@@ -577,6 +658,7 @@ export type ArenaUpdateWithoutOwnerInput = {
   cnpj?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   address?: Prisma.AddressUpdateOneWithoutArenaNestedInput
+  tournaments?: Prisma.TournamentUpdateManyWithoutArenaNestedInput
 }
 
 export type ArenaUncheckedUpdateWithoutOwnerInput = {
@@ -586,6 +668,7 @@ export type ArenaUncheckedUpdateWithoutOwnerInput = {
   cnpj?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   address?: Prisma.AddressUncheckedUpdateOneWithoutArenaNestedInput
+  tournaments?: Prisma.TournamentUncheckedUpdateManyWithoutArenaNestedInput
 }
 
 export type ArenaUncheckedUpdateManyWithoutOwnerInput = {
@@ -597,6 +680,35 @@ export type ArenaUncheckedUpdateManyWithoutOwnerInput = {
 }
 
 
+/**
+ * Count Type ArenaCountOutputType
+ */
+
+export type ArenaCountOutputType = {
+  tournaments: number
+}
+
+export type ArenaCountOutputTypeSelect<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  tournaments?: boolean | ArenaCountOutputTypeCountTournamentsArgs
+}
+
+/**
+ * ArenaCountOutputType without action
+ */
+export type ArenaCountOutputTypeDefaultArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  /**
+   * Select specific fields to fetch from the ArenaCountOutputType
+   */
+  select?: Prisma.ArenaCountOutputTypeSelect<ExtArgs> | null
+}
+
+/**
+ * ArenaCountOutputType without action
+ */
+export type ArenaCountOutputTypeCountTournamentsArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  where?: Prisma.TournamentWhereInput
+}
+
 
 export type ArenaSelect<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetSelect<{
   id?: boolean
@@ -607,6 +719,8 @@ export type ArenaSelect<ExtArgs extends runtime.Types.Extensions.InternalArgs = 
   createdAt?: boolean
   owner?: boolean | Prisma.UserDefaultArgs<ExtArgs>
   address?: boolean | Prisma.Arena$addressArgs<ExtArgs>
+  tournaments?: boolean | Prisma.Arena$tournamentsArgs<ExtArgs>
+  _count?: boolean | Prisma.ArenaCountOutputTypeDefaultArgs<ExtArgs>
 }, ExtArgs["result"]["arena"]>
 
 export type ArenaSelectCreateManyAndReturn<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetSelect<{
@@ -642,6 +756,8 @@ export type ArenaOmit<ExtArgs extends runtime.Types.Extensions.InternalArgs = ru
 export type ArenaInclude<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
   owner?: boolean | Prisma.UserDefaultArgs<ExtArgs>
   address?: boolean | Prisma.Arena$addressArgs<ExtArgs>
+  tournaments?: boolean | Prisma.Arena$tournamentsArgs<ExtArgs>
+  _count?: boolean | Prisma.ArenaCountOutputTypeDefaultArgs<ExtArgs>
 }
 export type ArenaIncludeCreateManyAndReturn<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
   owner?: boolean | Prisma.UserDefaultArgs<ExtArgs>
@@ -655,6 +771,7 @@ export type $ArenaPayload<ExtArgs extends runtime.Types.Extensions.InternalArgs 
   objects: {
     owner: Prisma.$UserPayload<ExtArgs>
     address: Prisma.$AddressPayload<ExtArgs> | null
+    tournaments: Prisma.$TournamentPayload<ExtArgs>[]
   }
   scalars: runtime.Types.Extensions.GetPayloadResult<{
     id: number
@@ -1059,6 +1176,7 @@ export interface Prisma__ArenaClient<T, Null = never, ExtArgs extends runtime.Ty
   readonly [Symbol.toStringTag]: "PrismaPromise"
   owner<T extends Prisma.UserDefaultArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.UserDefaultArgs<ExtArgs>>): Prisma.Prisma__UserClient<runtime.Types.Result.GetResult<Prisma.$UserPayload<ExtArgs>, T, "findUniqueOrThrow", GlobalOmitOptions> | Null, Null, ExtArgs, GlobalOmitOptions>
   address<T extends Prisma.Arena$addressArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.Arena$addressArgs<ExtArgs>>): Prisma.Prisma__AddressClient<runtime.Types.Result.GetResult<Prisma.$AddressPayload<ExtArgs>, T, "findUniqueOrThrow", GlobalOmitOptions> | null, null, ExtArgs, GlobalOmitOptions>
+  tournaments<T extends Prisma.Arena$tournamentsArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.Arena$tournamentsArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$TournamentPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
   /**
    * Attaches callbacks for the resolution and/or rejection of the Promise.
    * @param onfulfilled The callback to execute when the Promise is resolved.
@@ -1511,6 +1629,30 @@ export type Arena$addressArgs<ExtArgs extends runtime.Types.Extensions.InternalA
    */
   include?: Prisma.AddressInclude<ExtArgs> | null
   where?: Prisma.AddressWhereInput
+}
+
+/**
+ * Arena.tournaments
+ */
+export type Arena$tournamentsArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  /**
+   * Select specific fields to fetch from the Tournament
+   */
+  select?: Prisma.TournamentSelect<ExtArgs> | null
+  /**
+   * Omit specific fields from the Tournament
+   */
+  omit?: Prisma.TournamentOmit<ExtArgs> | null
+  /**
+   * Choose, which related nodes to fetch as well
+   */
+  include?: Prisma.TournamentInclude<ExtArgs> | null
+  where?: Prisma.TournamentWhereInput
+  orderBy?: Prisma.TournamentOrderByWithRelationInput | Prisma.TournamentOrderByWithRelationInput[]
+  cursor?: Prisma.TournamentWhereUniqueInput
+  take?: number
+  skip?: number
+  distinct?: Prisma.TournamentScalarFieldEnum | Prisma.TournamentScalarFieldEnum[]
 }
 
 /**

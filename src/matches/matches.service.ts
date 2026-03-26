@@ -1,26 +1,29 @@
 import { Injectable } from '@nestjs/common';
+import { MatchesRepository } from './matches.repository';
 import { CreateMatchDto } from './dto/create-match.dto';
 import { UpdateMatchDto } from './dto/update-match.dto';
 
 @Injectable()
 export class MatchesService {
+	constructor(private readonly matchesRepository: MatchesRepository) {}
+
 	create(createMatchDto: CreateMatchDto) {
-		return 'This action adds a new match';
+		return this.matchesRepository.create(createMatchDto);
 	}
 
 	findAll() {
-		return `This action returns all matches`;
+		return this.matchesRepository.findAll();
 	}
 
 	findOne(id: number) {
-		return `This action returns a #${id} match`;
+		return this.matchesRepository.findOne(id);
 	}
 
 	update(id: number, updateMatchDto: UpdateMatchDto) {
-		return `This action updates a #${id} match`;
+		return this.matchesRepository.update(id, updateMatchDto);
 	}
 
 	remove(id: number) {
-		return `This action removes a #${id} match`;
+		return this.matchesRepository.remove(id);
 	}
 }
